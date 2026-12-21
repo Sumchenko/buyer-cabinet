@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Заявка № 853933 — Снабика</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4" />
+      </symbol>
+      <symbol id="building" viewBox="0 0 24 24">
+        <path d="M3 21h18M5 21V3h10v18m0-12h5v12M9 7h2M9 11h2M9 15h2" />
+      </symbol>
+      <symbol id="tune" viewBox="0 0 24 24">
+        <path d="M3 7h4m4 0h10M3 17h10m4 0h4" />
+        <circle cx="9" cy="7" r="2.3" />
+        <circle cx="15" cy="17" r="2.3" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 5v8q0 3 3 3h12m-4-4 4 4-4 4" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap flex">
+        <strong class="brand"
+          ><svg
+            width="37"
+            height="36"
+            viewBox="0 0 38 36"
+            fill="#215deb"
+            aria-hidden="true"
+          >
+            <path
+              d="M1 10 18 0l17 10-7 4-10-6-10 6zm0 9 17-10 7 4-17 10zm0 9 28-16 7 4-28 16zm11 6 24-14v8l-17 8z"
+            /></svg
+          >Снабика</strong
+        >
+        <span class="subtitle">Кабинет покупателя</span>
+        <label
+          ><svg class="icon"><use href="#tune" /></svg><span>Демо</span
+          ><select id="demo" aria-label="Сценарий демо">
+            <option>Получена</option>
+            <option selected>Подбор товаров</option>
+            <option>Предложение готово</option>
+            <option>Отгружено</option></select
+          ><svg class="icon"><use href="#down" /></svg
+        ></label>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="flex heading">
+        <h1 id="title">Заявка</h1>
+        <button id="payer" aria-haspopup="dialog">
+          <svg class="icon"><use href="#building" /></svg><span></span
+          ><svg class="icon"><use href="#down" /></svg>
+        </button>
+      </div>
+      <div id="summary" aria-live="polite"></div>
+      <section class="panel products">
+        <div class="flex toolbar">
+          <h2>Состав заявки</h2>
+          <div id="filters" role="group" aria-label="Фильтр позиций"></div>
+        </div>
+        <div id="list"></div>
+      </section>
+      <footer>Учебная заявка · Все реквизиты вымышлены</footer>
+    </main>
+    <dialog aria-labelledby="details">
+      <div class="flex">
+        <h2 id="details">Реквизиты плательщика</h2>
+        <button aria-label="Закрыть" onclick="this.closest('dialog').close()">
+          ×
+        </button>
+      </div>
+      <dl></dl>
+    </dialog>
+  </body>
+</html>
