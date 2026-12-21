@@ -23,5 +23,11 @@ export function snapshot(order, stage, limit = order.items.length) {
     (sum, i) => sum + i.unitPriceKopecks * i.quantity,
     0,
   );
-  return { items, total, count: matched.length, paid: stage === 3 };
+  return {
+    items,
+    total,
+    count: matched.length,
+    hasInvoice: stage >= 2,
+    paid: stage === 3,
+  };
 }

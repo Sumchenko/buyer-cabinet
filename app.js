@@ -33,10 +33,12 @@ for (const [key, value] of Object.entries({
 
 function render({ stage, limit, label }) {
   $("#demo b").textContent = label;
-  const { items, count, total, paid } = snapshot(order, stage, limit);
+  const { items, count, total, paid, hasInvoice } = snapshot(
+    order,
+    stage,
+    limit,
+  );
   const remaining = items.length - count;
-  const hasInvoice =
-    total === order.totalKopecks && count === order.processedCount;
   const positionWord = (n) =>
     n === 1 ? "позицию" : n <= 4 ? "позиции" : "позиций";
 
@@ -48,8 +50,8 @@ function render({ stage, limit, label }) {
     [
       `Подобрано ${count} из ${items.length} позиций`,
       remaining === 1
-        ? "Ищем тройник DN160/110 у поставщиков. Пока оплачивать не нужно."
-        : "Уточняем цены и сроки у поставщиков. Пока оплачивать не нужно.",
+        ? "Ищем тройник DN160/110 у поставщиков."
+        : "Уточняем цены и сроки у поставщиков.",
     ],
     [
       "Предложение готово",
@@ -60,7 +62,8 @@ function render({ stage, limit, label }) {
       "Передали перевозчику все 9 оплаченных позиций. При получении сверьте товары со списком.",
     ],
   ][stage];
-  $("#summary").innerHTML = `<section class="panel progress" data-stage="${stage}">
+  $("#summary").innerHTML =
+    `<section class="panel progress" data-stage="${stage}">
  <div class="status"><i></i>${stages[stage]}</div>
  <h2>${heading}</h2><p>${description}</p>
  ${stage === 1 ? `<button id="pending">Показать ${remaining} ${positionWord(remaining)} в подборе ${icon("down")}</button>` : ""}
@@ -70,7 +73,7 @@ function render({ stage, limit, label }) {
  <div class="flex"><h2>${stage < 2 ? "Предварительный итог" : "Итого по счёту"}</h2>${hasInvoice ? `<span class="${paid ? "paid" : "unpaid"}">${paid ? "Оплачен" : "Не оплачен"}</span>` : ""}</div>
  <strong>${stage ? money(total) : "Цена уточняется"}</strong>
  <p>${stage === 0 ? "Счёт появится после подбора товаров." : stage === 1 ? `За ${count} ${positionWord(count)}. По мере подбора товаров сумма может измениться.` : "За 9 позиций. Недоступный товар в счёт не включён."}</p>
- ${hasInvoice ? `<a href="./${order.invoice.filename}" download>${icon("download")}Скачать счёт <small>PDF</small></a><aside>Учебный счёт, не для оплаты</aside>` : stage ? `<div class="notice">Счёт пока не выставлен</div>` : ""}
+ ${hasInvoice ? `<a href="./${order.invoice.filename}" download>${icon("download")}Скачать счёт <small>PDF</small></a><aside>Учебный счёт, не для оплаты</aside>` : stage ? `<button class="notice" disabled>Счёт появится после завершения подбора товаров.</button>` : ""}
  </section>`;
   const groups = [
     ["Все", items],

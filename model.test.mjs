@@ -47,3 +47,11 @@ test("Промежуточный подбор скрывает предложе�
       ),
   );
 });
+
+test("Счёт доступен с готового предложения и сохраняется после отгрузки", () => {
+  assert.equal(snapshot(order, 0).hasInvoice, false);
+  assert.equal(snapshot(order, 1, 4).hasInvoice, false);
+  assert.equal(snapshot(order, 1).hasInvoice, false);
+  assert.equal(snapshot(order, 2).hasInvoice, true);
+  assert.equal(snapshot(order, 3).hasInvoice, true);
+});

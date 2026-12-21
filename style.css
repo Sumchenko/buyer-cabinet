@@ -663,7 +663,39 @@ dt {
 #pending:hover {
   text-decoration: underline;
 }
-.notice {
+#demo-help {
+  font-size: 13px;
+  color: var(--muted);
+}
+header .dropdown {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+@media (max-width: 720px) {
+  header .wrap {
+    height: 85px;
+  }
+  header .dropdown {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  #demo-help {
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  #demo-help {
+    font-size: 10px;
+  }
+}
+button.notice {
+  text-wrap: balance;
+  justify-content: center;
+  cursor: default;
+  font-size: 13px;
+  font-weight: 650;
   background: #f4f6fa;
   color: var(--muted);
   padding: 14px;
