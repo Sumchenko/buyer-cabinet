@@ -1,4 +1,4 @@
-import { stages, snapshot } from "./model.js";
+import { stages, snapshot } from "./model.js?v=bbebdaf";
 import order from "./order.json" with { type: "json" };
 
 const $ = (selector) => document.querySelector(selector);
