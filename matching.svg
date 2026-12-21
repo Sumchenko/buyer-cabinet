@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 130">
+<defs>
+<linearGradient id="blue" x2=".35" y2="1"><stop stop-color="#88bcff"/><stop offset=".55" stop-color="#4786fa"/><stop offset="1" stop-color="#2055db"/></linearGradient>
+<linearGradient id="light" x2=".7" y2="1"><stop stop-color="#eef8ff"/><stop offset="1" stop-color="#91bdff"/></linearGradient>
+<linearGradient id="edge" x2=".75" y2="1"><stop stop-color="#477fee"/><stop offset="1" stop-color="#123aa4"/></linearGradient>
+</defs>
+<ellipse cx="106" cy="106" rx="83" ry="15" fill="#eaf3ff"/>
+<ellipse cx="106" cy="105" rx="58" ry="9" fill="#d2e6ff"/>
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M42 35 93 13 145 35 93 58Z" fill="url(#light)"/>
+<path d="M42 35 93 57V112L42 89Z" fill="url(#blue)"/>
+<path d="M93 57 145 35V89L93 112Z" fill="url(#edge)"/>
+<path d="M63 44 115 22 127 27 75 50V70L63 65Z" fill="#f3f9ff" opacity=".85"/>
+<path d="M42 35 93 57 145 35M93 57V111" fill="none" stroke="#bcdaff" stroke-width="1.5"/>
+<path d="M52 78 68 85" stroke="#d3eaff" stroke-width="4"/>
+<g transform="translate(134 65)">
+<path d="M20 20 44 44" stroke="url(#edge)" stroke-width="15"/>
+<path d="M25 21 45 41" stroke="#73aaff" stroke-width="5"/>
+<circle r="33" fill="#b9ddff"/>
+<circle r="30" fill="url(#blue)" stroke="#fff" stroke-width="2"/>
+<circle r="23" fill="url(#light)" stroke="#214bb5" stroke-width="3"/>
+<path d="M-15 -4Q-13 -13 -4 -15" fill="none" stroke="white" stroke-width="5"/>
+</g>
+</g></svg>

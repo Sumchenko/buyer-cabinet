@@ -144,8 +144,20 @@ h2 {
 .bill {
   padding: 26px 28px;
 }
+.progress[data-stage="0"] {
+  --illustration: url(received.svg);
+}
+.progress[data-stage="1"] {
+  --illustration: url(matching.svg);
+}
+.progress[data-stage="2"] {
+  --illustration: url(offer.svg);
+}
+.progress[data-stage="3"] {
+  --illustration: url(shipped.svg);
+}
 .progress {
-  background: white url(pipes.svg) no-repeat right 6% top 25px;
+  background: white var(--illustration) no-repeat right 6% top 25px;
   background-size: 28% auto;
   display: flex;
   flex-direction: column;
@@ -493,7 +505,7 @@ dd {
     max-width: 100%;
   }
   .progress {
-    background-size: 85px;
+    background-size: 76px;
     background-position: right 15px top 6px;
   }
   .progress p {

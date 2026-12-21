@@ -60,7 +60,7 @@ function render({ stage, limit, label }) {
       "Передали перевозчику все 9 оплаченных позиций. При получении сверьте товары со списком.",
     ],
   ][stage];
-  $("#summary").innerHTML = `<section class="panel progress">
+  $("#summary").innerHTML = `<section class="panel progress" data-stage="${stage}">
  <div class="status"><i></i>${stages[stage]}</div>
  <h2>${heading}</h2><p>${description}</p>
  ${stage === 1 ? `<button id="pending">Показать ${remaining} ${positionWord(remaining)} в подборе ${icon("down")}</button>` : ""}
