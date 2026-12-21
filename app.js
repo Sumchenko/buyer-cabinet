@@ -73,7 +73,7 @@ function render({ stage, limit, label }) {
  <div class="flex"><h2>${stage < 2 ? "Предварительный итог" : "Итого по счёту"}</h2>${hasInvoice ? `<span class="${paid ? "paid" : "unpaid"}">${paid ? "Оплачен" : "Не оплачен"}</span>` : ""}</div>
  <strong>${stage ? money(total) : "Цена уточняется"}</strong>
  <p>${stage === 0 ? "Счёт появится после подбора товаров." : stage === 1 ? `За ${count} ${positionWord(count)}. По мере подбора товаров сумма может измениться.` : "За 9 позиций. Недоступный товар в счёт не включён."}</p>
- ${hasInvoice ? `<a href="./${order.invoice.filename}" download>${icon("download")}Скачать счёт <small>PDF</small></a><aside>Учебный счёт, не для оплаты</aside>` : stage ? `<button class="notice" disabled>Счёт появится после завершения подбора товаров.</button>` : ""}
+ ${hasInvoice ? `<a href="./${order.invoice.filename}?v=final9" download>${icon("download")}Скачать счёт <small>PDF</small></a><aside>Учебный счёт, не для оплаты</aside>` : stage ? `<button class="notice" disabled>Счёт появится после завершения подбора товаров.</button>` : ""}
  </section>`;
   const groups = [
     ["Все", items],
