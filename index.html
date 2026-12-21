@@ -42,24 +42,36 @@
           >Снабика</strong
         >
         <span class="subtitle">Кабинет покупателя</span>
-        <label
-          ><svg class="icon"><use href="#tune" /></svg><span>Демо</span
-          ><select id="demo" aria-label="Сценарий демо">
-            <option>Получена</option>
-            <option selected>Подбор товаров</option>
-            <option>Предложение готово</option>
-            <option>Отгружено</option></select
-          ><svg class="icon"><use href="#down" /></svg
-        ></label>
+        <div class="dropdown">
+          <button id="demo" aria-controls="scenarios" aria-expanded="false">
+            <svg class="icon"><use href="#tune" /></svg><span>Демо</span><b></b
+            ><svg class="icon"><use href="#down" /></svg>
+          </button>
+          <div
+            id="scenarios"
+            class="popup"
+            role="group"
+            aria-label="Сценарии заявки"
+            inert
+          >
+            <strong>Сценарий демо</strong>
+          </div>
+        </div>
       </div>
     </header>
     <main class="wrap">
       <div class="flex heading">
         <h1 id="title">Заявка</h1>
-        <button id="payer" aria-haspopup="dialog">
-          <svg class="icon"><use href="#building" /></svg><span></span
-          ><svg class="icon"><use href="#down" /></svg>
-        </button>
+        <div class="dropdown">
+          <button id="payer" aria-expanded="false" aria-controls="details">
+            <svg class="icon"><use href="#building" /></svg><span></span
+            ><svg class="icon"><use href="#down" /></svg>
+          </button>
+          <div id="details" class="popup" inert>
+            <strong>Реквизиты плательщика</strong>
+            <dl></dl>
+          </div>
+        </div>
       </div>
       <div id="summary" aria-live="polite"></div>
       <section class="panel products">
@@ -71,15 +83,5 @@
       </section>
       <footer>Учебная заявка · Все реквизиты вымышлены</footer>
     </main>
-    <dialog aria-labelledby="details">
-      <div class="flex">
-        <h2 id="details">Реквизиты плательщика</h2>
-        <button aria-label="Закрыть" onclick="this.closest('dialog').close()">
-          ×
-        </button>
-      </div>
-      <dl></dl>
-    </dialog>
   </body>
 </html>
-

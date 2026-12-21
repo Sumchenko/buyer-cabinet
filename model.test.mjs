@@ -32,3 +32,18 @@ test("После завершения подбора состав счёта с�
   }
   assert.equal(order.items.at(-1).status, "pending");
 });
+test("Промежуточный подбор скрывает предложения для оставшихся строк", () => {
+  const state = snapshot(order, 1, 4);
+  assert.equal(state.count, 4);
+  assert.equal(state.total, 5473400);
+  assert.ok(
+    state.items
+      .slice(4)
+      .every(
+        (i) =>
+          i.status === "pending" &&
+          !i.supplierName &&
+          i.unitPriceKopecks == null,
+      ),
+  );
+});

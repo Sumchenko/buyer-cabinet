@@ -4,9 +4,9 @@ export const stages = [
   "Предложение готово",
   "Отгружено",
 ];
-export function snapshot(order, stage) {
-  const items = order.items.map((item) => {
-    if (stage === 0)
+export function snapshot(order, stage, limit = order.items.length) {
+  const items = order.items.map((item, index) => {
+    if (stage === 0 || (stage === 1 && index >= limit))
       return {
         id: item.id,
         clientName: item.clientName,

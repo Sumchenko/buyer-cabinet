@@ -36,7 +36,7 @@ body {
 .flex,
 .brand,
 button,
-label,
+#demo,
 a,
 .status,
 .offer,
@@ -77,8 +77,7 @@ header .wrap {
   stroke-linejoin: round;
   flex: none;
 }
-button,
-select {
+button {
   cursor: pointer;
   background: none;
   font: inherit;
@@ -86,11 +85,10 @@ select {
   padding: 0;
   border: none;
 }
-button:hover,
-label:hover {
+button:hover {
   color: var(--blue);
 }
-label {
+#demo {
   position: relative;
   padding: 10px 14px;
   border: 1px solid #d6deea;
@@ -98,27 +96,12 @@ label {
   font-size: 13px;
   font-weight: 700;
 }
-label span {
+#demo span {
   color: var(--muted);
   border-right: 1px solid var(--line);
   padding-right: 10px;
 }
-select {
-  appearance: none;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-}
-label:after {
-  content: attr(data-stage);
-  order: 1;
-}
-label svg:last-child {
-  order: 2;
-  width: 15px;
-}
-label:focus-within,
+
 :focus-visible {
   outline: 3px solid #719dfa;
   outline-offset: 3px;
@@ -147,8 +130,7 @@ h2 {
 #payer svg {
   color: var(--muted);
 }
-.panel,
-dialog {
+.panel {
   background: white;
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -400,17 +382,6 @@ tr > :last-child {
 footer {
   padding: 20px;
 }
-dialog {
-  color: inherit;
-  width: min(440px, 93%);
-  padding: 24px;
-}
-dialog::backdrop {
-  background: #14244460;
-}
-dialog button {
-  font-size: 28px;
-}
 dt {
   color: var(--muted);
   margin-top: 14px;
@@ -500,12 +471,12 @@ dd {
   .brand svg {
     width: 26px;
   }
-  label {
+  #demo {
     font-size: 12px;
     padding: 9px;
     gap: 5px;
   }
-  label span {
+  #demo span {
     display: none;
   }
   .heading {
@@ -582,7 +553,7 @@ dd {
   }
 }
 @media (max-width: 370px) {
-  label svg:first-child {
+  #demo svg:first-child {
     display: none;
   }
   .bill .flex {
@@ -590,5 +561,119 @@ dd {
   }
   .brand {
     font-size: 16px;
+  }
+}
+.dropdown {
+  position: relative;
+}
+.dropdown > button svg:last-child {
+  transition: transform 0.22s;
+}
+.dropdown > button[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.dropdown > button[aria-expanded="true"] {
+  color: var(--blue);
+}
+.popup {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 5;
+  width: min(286px, 91vw);
+  background: white;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 12px 36px #17243b1c,
+    0 2px 6px #17243b08;
+  padding: 7px;
+  transform-origin: top right;
+  max-height: 70dvh;
+  overflow: auto;
+  transition:
+    transform 0.2s ease,
+    opacity 0.18s ease,
+    visibility 0.2s;
+}
+.popup[inert] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  pointer-events: none;
+}
+#scenarios strong {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 8px 12px;
+}
+#scenarios button {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 9px;
+  font-weight: 650;
+  justify-content: space-between;
+  transition: background 0.15s;
+}
+#scenarios button:hover {
+  background: #f4f7fc;
+}
+#scenarios [aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--pale);
+}
+#scenarios [aria-pressed="true"]:after {
+  content: "✓";
+  font-weight: 800;
+}
+#details {
+  padding: 19px;
+  width: min(355px, 90vw);
+  max-height: 64dvh;
+}
+#details strong {
+  font-size: 16px;
+}
+dl {
+  margin: 0;
+}
+dt {
+  font-size: 12px;
+}
+#pending {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 700;
+  gap: 4px;
+  padding-top: 9px;
+}
+#pending:hover {
+  text-decoration: underline;
+}
+.notice {
+  background: #f4f6fa;
+  color: var(--muted);
+  padding: 14px;
+  border-radius: 10px;
+  text-align: center;
+  margin-top: auto;
+}
+.products {
+  scroll-margin: 16px;
+}
+@media (max-width: 600px) {
+  #details {
+    left: 0;
+    right: auto;
+    transform-origin: top left;
+  }
+  #demo b {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dropdown * {
+    transition: none !important;
   }
 }
